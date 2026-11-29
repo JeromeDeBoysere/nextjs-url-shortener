@@ -12,7 +12,7 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
 	title: 'URL Shortener',
-	description: "Application de raccourcissement d'URLs construite avec Next.js 15, Prisma et Supabase.",
+	description: "Application de raccourcissement d'URLs construite avec Next.js 16, Prisma et PostgreSQL (Neon).",
 };
 
 export default function RootLayout({
