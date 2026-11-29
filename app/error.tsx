@@ -2,7 +2,7 @@
 
 /**
  * Next.js Error Boundary - catches runtime errors across the entire app
- * Distinguishes between connection errors (Supabase paused) and other errors
+ * Distinguishes between connection errors (database unreachable) and other errors
  */
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -38,7 +38,8 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 				<h1 className="text-7xl font-semibold text-white mb-6">Oops!</h1>
 				<h2 className="text-2xl font-medium text-white mb-4">Quelque chose s'est mal passé</h2>
 				<p className="text-slate-400 mb-8">
-					{errorType === 'connection' && 'Ce projet est probablement en pause auprès de Supabase.'}
+					{errorType === 'connection' &&
+						'La base de données est momentanément injoignable. Réessayez dans quelques secondes.'}
 					{errorType === 'database' &&
 						"Une erreur technique s'est produite. Réessayez dans quelques instants."}
 					{errorType === 'generic' && "Une erreur s'est produite. Réessayez dans quelques instants."}{' '}
@@ -51,7 +52,7 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 					</Link>{' '}
 					ou consultez mon{' '}
 					<Link
-						href="https://github.com/jdeboysere/nextjs-url-shortener"
+						href="https://github.com/JeromeDeBoysere/nextjs-url-shortener"
 						target="_blank"
 						className="text-blue-400 hover:text-blue-300 transition-colors"
 					>
