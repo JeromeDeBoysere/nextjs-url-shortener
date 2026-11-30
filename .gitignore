@@ -56,3 +56,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Généré par pnpm 12 (autorisations de scripts), incompatible avec pnpm 10 sur Vercel
+pnpm-workspace.yaml
