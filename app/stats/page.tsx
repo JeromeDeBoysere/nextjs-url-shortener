@@ -25,24 +25,26 @@ export default async function Page() {
 			<div className="max-w-5xl mx-auto">
 				{/* Header */}
 				<div className="text-center mb-12">
-					<h1 className="text-5xl font-semibold tracking-tight text-white mb-4">Statistiques</h1>
-					<p className="text-lg text-slate-400 font-light">Suivez les performances de tous les liens</p>
+					<h1 className="title-gradient text-5xl sm:text-6xl font-semibold tracking-tighter leading-[1.1] pb-1 mb-3">
+						Statistiques
+					</h1>
+					<p className="text-lg text-soft">Suivez les performances de tous les liens</p>
 				</div>
 
 				{/* Table card */}
-				<Card className="shadow-2xl border-0 bg-white/10 backdrop-blur-md border border-white/20 mb-8">
+				<Card className="rounded-[2rem] mb-8">
 					<CardContent className="pt-6">
 						{links.length > 0 ? (
 							<Table>
-								<TableCaption className="text-slate-500">
+								<TableCaption className="text-soft">
 									{links.length} lien{links.length > 1 ? 's' : ''}
 								</TableCaption>
 								<TableHeader>
-									<TableRow className="border-white/10 hover:bg-transparent">
-										<TableHead className="text-slate-300">Lien court</TableHead>
-										<TableHead className="text-slate-300">Destination</TableHead>
-										<TableHead className="text-slate-300">Créé le</TableHead>
-										<TableHead className="text-right text-slate-300">Clics</TableHead>
+									<TableRow className="border-border hover:bg-transparent">
+										<TableHead className="text-soft font-medium">Lien court</TableHead>
+										<TableHead className="text-soft font-medium">Destination</TableHead>
+										<TableHead className="text-soft font-medium">Créé le</TableHead>
+										<TableHead className="text-right text-soft font-medium">Clics</TableHead>
 									</TableRow>
 								</TableHeader>
 								<TableBody>
@@ -54,13 +56,16 @@ export default async function Page() {
 										}).format(link.createdAt);
 
 										return (
-											<TableRow key={link.id} className="border-white/10 hover:bg-white/5">
+											<TableRow
+												key={link.id}
+												className="border-border transition-colors hover:bg-accent"
+											>
 												<TableCell className="max-w-xs">
 													<Tooltip>
 														<TooltipTrigger asChild>
 															<a
 																href={`${baseUrl}${link.shortCode}`}
-																className="block truncate text-blue-400 hover:text-blue-300 transition-colors"
+																className="block truncate text-primary hover:underline underline-offset-4 transition-colors"
 																target="_blank"
 															>
 																{link.shortCode}
@@ -76,7 +81,7 @@ export default async function Page() {
 														<TooltipTrigger asChild>
 															<a
 																href={link.originalUrl}
-																className="block truncate text-slate-300 hover:text-white transition-colors"
+																className="block truncate text-foreground/80 hover:text-foreground transition-colors"
 																target="_blank"
 															>
 																{link.originalUrl}
@@ -89,9 +94,9 @@ export default async function Page() {
 														</TooltipContent>
 													</Tooltip>
 												</TableCell>
-												<TableCell className="text-slate-400">{date}</TableCell>
+												<TableCell className="text-soft">{date}</TableCell>
 												<TableCell className="text-right">
-													<span className="text-white font-medium">{link.clicks}</span>
+													<span className="font-semibold tabular-nums">{link.clicks}</span>
 												</TableCell>
 											</TableRow>
 										);
@@ -99,14 +104,14 @@ export default async function Page() {
 								</TableBody>
 							</Table>
 						) : (
-							<p className="text-center text-slate-400 py-12">Aucun lien créé pour le moment.</p>
+							<p className="text-center text-soft py-12">Aucun lien créé pour le moment.</p>
 						)}
 					</CardContent>
 				</Card>
 
 				{/* Back button */}
 				<div className="text-center">
-					<Button asChild variant="ghost" className="text-slate-400 hover:text-white hover:bg-white/10">
+					<Button asChild variant="secondary">
 						<Link href="/">← Retour à l'accueil</Link>
 					</Button>
 				</div>

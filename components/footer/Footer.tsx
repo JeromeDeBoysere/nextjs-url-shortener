@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa6';
+import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import DatabaseStatus from './DatabaseStatus';
 
 /**
@@ -10,9 +10,9 @@ export function Footer() {
 	return (
 		<footer className="mt-auto">
 			<div className="max-w-4xl mx-auto px-4 py-12">
-				<div className="h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent mb-10" />
+				<div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-10" />
 
-				<div className="flex flex-col items-center gap-5 text-center text-slate-400">
+				<div className="flex flex-col items-center gap-5 text-center text-soft">
 					<p className="font-light max-w-lg">
 						Projet personnel pour pratiquer la stack React/Next.js moderne.
 					</p>
@@ -26,7 +26,7 @@ export function Footer() {
 							href="https://github.com/jeromedeboysere/nextjs-url-shortener"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="hover:text-white inline-flex items-center gap-2"
+							className="hover:text-foreground transition-colors inline-flex items-center gap-2"
 						>
 							<FaGithub className="w-5 h-5" /> <span className="underline">GitHub</span>
 						</Link>
@@ -35,7 +35,7 @@ export function Footer() {
 							href="https://www.linkedin.com/in/jeromedeboysere"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="hover:text-white inline-flex items-center gap-2"
+							className="hover:text-foreground transition-colors inline-flex items-center gap-2"
 						>
 							<FaLinkedin className="w-5 h-5" /> <span className="underline">LinkedIn</span>
 						</Link>
