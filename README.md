@@ -2,6 +2,8 @@
 
 > **Personal training project** - Learning Next.js 16, React 19 and modern web development.
 >
+> **Built with Claude Code** - developed with AI-assisted development (Claude Code). I defined the features, reviewed the code and deployed the app.
+>
 > **Status:** ✅ Complete | [See features →](#features)
 >
 > **Author:** Jérôme de Boysère ([LinkedIn](https://www.linkedin.com/in/jeromedeboysere/))
@@ -18,7 +20,7 @@ A URL shortening application built with Next.js 16 and Prisma. Transform long UR
 - [x] Auto-generated unique slugs (6 characters)
 - [x] Custom slug support (optional)
 - [x] Copy to clipboard functionality
-- [x] Prisma ORM with PostgreSQL (Supabase)
+- [x] Prisma ORM with PostgreSQL (Neon)
 - [x] Server Actions for form handling
 - [x] Automatic redirection via middleware
 - [x] Click tracking with stats page
@@ -31,7 +33,8 @@ A URL shortening application built with Next.js 16 and Prisma. Transform long UR
 | Category      | Technologies                       |
 | ------------- | ---------------------------------- |
 | Framework     | Next.js 16, React 19, TypeScript 5 |
-| Database      | Prisma 6, PostgreSQL (Supabase)    |
+| Database      | Prisma 6, PostgreSQL (Neon)        |
+| AI tooling    | Claude Code                        |
 | UI Components | shadcn/ui (Radix UI), Lucide React |
 | Styling       | Tailwind CSS 4                     |
 | Utilities     | clsx, tailwind-merge               |
@@ -44,7 +47,7 @@ A URL shortening application built with Next.js 16 and Prisma. Transform long UR
 
 - Node.js 20+
 - pnpm
-- PostgreSQL database (or [Supabase](https://supabase.com/) free tier)
+- PostgreSQL database (or [Neon](https://neon.tech/) free tier, which wakes up automatically on the first request)
 
 ### Installation
 
@@ -61,21 +64,19 @@ Create a `.env` file at the project root:
 ```env
 # Database connection (Prisma)
 DATABASE_URL="postgresql://user:password@localhost:5432/url_shortener"
+DATABASE_URL_UNPOOLED="postgresql://user:password@localhost:5432/url_shortener"
 
 # Base URL for short links
 NEXT_PUBLIC_BASE_URL="http://localhost:3000/"
-
-# Supabase configuration
-NEXT_PUBLIC_SUPABASE_URL="https://your-project.supabase.co"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="your-anon-key"
 ```
 
-| Variable                        | Description                           |
-| ------------------------------- | ------------------------------------- |
-| `DATABASE_URL`                  | PostgreSQL connection string (Prisma) |
-| `NEXT_PUBLIC_BASE_URL`          | Base URL for generated short links    |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL                  |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous API key            |
+| Variable                | Description                                      |
+| ----------------------- | ------------------------------------------------ |
+| `DATABASE_URL`          | PostgreSQL pooled connection string (app)        |
+| `DATABASE_URL_UNPOOLED` | PostgreSQL direct connection string (migrations) |
+| `NEXT_PUBLIC_BASE_URL`  | Base URL for generated short links               |
+
+On Vercel, both database variables are set automatically by the Neon integration (**Storage › Neon**). The `vercel-build` script runs `prisma migrate deploy`, so the tables are created on deployment.
 
 ### Database Setup
 
