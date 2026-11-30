@@ -14,7 +14,7 @@ export function Footer() {
 
 				<div className="flex flex-col items-center gap-5 text-center text-slate-400">
 					<p className="font-light max-w-lg">
-						Développé en autodidacte pour explorer et pratiquer la stack React/Next.js moderne.
+						Projet personnel pour pratiquer la stack React/Next.js moderne.
 					</p>
 
 					<p className="text-sm">
@@ -22,13 +22,6 @@ export function Footer() {
 					</p>
 
 					<div className="flex items-center gap-3 text-sm">
-						<Link
-							href="mailto:removed@example.com"
-							className="hover:text-white inline-flex items-center gap-2"
-						>
-							<FaEnvelope className="w-5 h-5" /> <span className="underline">Jérôme De Boysère</span>
-						</Link>
-						<span>·</span>
 						<Link
 							href="https://github.com/jeromedeboysere/nextjs-url-shortener"
 							target="_blank"
