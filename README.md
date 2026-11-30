@@ -59,7 +59,7 @@ pnpm install
 
 ### Configuration
 
-Create a `.env` file at the project root:
+Create a `.env` file at the project root. The database values below are placeholders: replace them with your own connection strings (Neon console › **Connect**, once with connection pooling for `DATABASE_URL`, once without for `DATABASE_URL_UNPOOLED`).
 
 ```env
 # Database connection (Prisma)
@@ -82,8 +82,10 @@ On Vercel, both database variables are set automatically by the Neon integration
 
 ```bash
 pnpm prisma generate
-pnpm prisma db push
+pnpm prisma migrate deploy
 ```
+
+`migrate deploy` applies the versioned migrations from `prisma/migrations`, exactly as the `vercel-build` script does in production. When you change `schema.prisma`, create a new migration with `pnpm prisma migrate dev`.
 
 ### Development
 
