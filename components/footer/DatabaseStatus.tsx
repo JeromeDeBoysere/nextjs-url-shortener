@@ -59,7 +59,7 @@ function DatabaseStatus() {
 			<TooltipTrigger asChild>
 				<span className="inline-flex items-center gap-1 cursor-default ml-1">
 					<span className={getStatusClasses()} aria-hidden="true" />
-					<span>Neon</span>
+					<span>Base de données : Neon</span>
 				</span>
 			</TooltipTrigger>
 			<TooltipContent>
