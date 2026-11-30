@@ -35,9 +35,9 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 	return (
 		<main>
 			<div className="max-w-xl mx-auto text-center">
-				<h1 className="text-7xl font-semibold text-white mb-6">Oops!</h1>
-				<h2 className="text-2xl font-medium text-white mb-4">Quelque chose s'est mal passé</h2>
-				<p className="text-slate-400 mb-8">
+				<h1 className="title-gradient text-7xl font-semibold tracking-tighter pb-1 mb-6">Oops!</h1>
+				<h2 className="text-2xl font-semibold tracking-tight mb-4">Quelque chose s'est mal passé</h2>
+				<p className="text-soft mb-8">
 					{errorType === 'connection' &&
 						'La base de données est momentanément injoignable. Réessayez dans quelques secondes.'}
 					{errorType === 'database' &&
@@ -46,7 +46,7 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 					<Link
 						href="https://www.linkedin.com/in/jeromedeboysere"
 						target="_blank"
-						className="text-blue-400 hover:text-blue-300 transition-colors"
+						className="text-primary hover:underline underline-offset-4 transition-colors"
 					>
 						Contactez-moi
 					</Link>{' '}
@@ -54,7 +54,7 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 					<Link
 						href="https://github.com/JeromeDeBoysere/nextjs-url-shortener"
 						target="_blank"
-						className="text-blue-400 hover:text-blue-300 transition-colors"
+						className="text-primary hover:underline underline-offset-4 transition-colors"
 					>
 						Github
 					</Link>
@@ -62,13 +62,8 @@ export default function Error({ error }: { error: Error; reset: () => void }) {
 				</p>
 
 				<div className="flex flex-wrap justify-center gap-4">
-					<Button
-						onClick={() => window.location.reload()}
-						className="bg-white text-slate-900 hover:bg-slate-100"
-					>
-						Réessayer
-					</Button>
-					<Button asChild variant="ghost" className="text-slate-400 hover:text-white hover:bg-white/10">
+					<Button onClick={() => window.location.reload()}>Réessayer</Button>
+					<Button asChild variant="secondary">
 						<Link href="/">Retour à l'accueil</Link>
 					</Button>
 				</div>

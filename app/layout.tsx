@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { Roboto } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/footer/Footer';
+import { ThemeToggle } from '@/components/theme-toggle';
 
-const roboto = Roboto({
-	weight: ['400', '500', '700'],
+const inter = Inter({
 	subsets: ['latin'],
 	display: 'swap',
-	variable: '--font-roboto',
+	variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -15,16 +15,22 @@ export const metadata: Metadata = {
 	description: "Application de raccourcissement d'URLs construite avec Next.js 16, Prisma et PostgreSQL (Neon).",
 };
 
+// Runs before first paint: applies the saved theme, or the system preference
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}})();`;
+
 export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="fr">
-			<body
-				className={`${roboto.variable} antialiased min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 py-16 px-4`}
-			>
+		<html lang="fr" suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
+			<body className={`${inter.variable} antialiased min-h-screen flex flex-col py-20 px-4`}>
+				<div className="ambient" aria-hidden="true" />
+				<ThemeToggle />
 				<div className="flex-1">{children}</div>
 				<Footer />
 			</body>
